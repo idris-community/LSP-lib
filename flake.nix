@@ -24,16 +24,12 @@
     { packages = lib.genAttrs systems (system:
       let
         buildIdris = idris.buildIdris.${system};
-
-        lspLibPkg = buildIdris {
-          ipkgName = "lsp-lib";
-          version = "0.1.0";
-          src = ./.;
-          idrisLibraries = [ ];
-        };
+        nixpkgs = import nixpkgs { inherit system; };
+        idris2 = idris.packages.${system}.idris2;
+        idris2Support = idris.packages.${system}.support;
       in rec {
-        lspLib = lspLibPkg.library { };
-        lspLibWithSrc = lspLibPkg.library { withSource = true; };
+        lspLib = import ./. { inherit nixpkgs idris2 idris2Support buildIdris; };
+        lspLibWithSrc = import ./. { inherit nixpkgs idris2 idris2Support buildIdris;  withSource = true; };
         default = lspLib;
       }
     );
