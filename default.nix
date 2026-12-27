@@ -17,7 +17,7 @@ in
 }:
 (buildIdris {
   ipkgName = "lsp-lib";
-  version = "0.1.0";
+  version = "0.5.0";
   src = ./.;
   idrisLibraries = [ ];
 }).library { inherit withSource; }
